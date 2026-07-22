@@ -1,0 +1,8 @@
+version: '3.8'
+
+services:
+    application:
+        container_name: "kafka-lab-600-schema-registry_api"
+        image: "kafka-lab-600-schema-registry:latest"
+        ports:
+            - "8080:8080"

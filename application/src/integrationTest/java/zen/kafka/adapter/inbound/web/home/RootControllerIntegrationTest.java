@@ -1,0 +1,31 @@
+/*
+* Copyright 2026 [CopyrightOwner]
+*/
+package zen.kafka.adapter.inbound.web.home;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.test.context.TestPropertySource;
+
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.test.web.servlet.MockMvc;
+
+import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
+
+@SpringBootTest(webEnvironment = RANDOM_PORT)
+@AutoConfigureMockMvc
+// toggle this according to what makes sense in your project
+@TestPropertySource(properties = "spring.kafka.streams.auto-startup=false")
+class RootControllerIntegrationTest {
+    @Autowired
+    MockMvc mockMvc;
+
+    @Test
+    void testGetHome() throws Exception {
+        mockMvc.perform(get("/")).andExpect(status().isOk());
+    }
+}

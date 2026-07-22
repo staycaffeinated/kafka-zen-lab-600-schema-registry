@@ -1,0 +1,74 @@
+package zen.kafka.adapter.outbound.messaging.topology;
+
+import zen.kafka.adapter.outbound.messaging.topology.Schema;
+import jakarta.annotation.PostConstruct;
+import java.util.Arrays;
+import java.util.List;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.kafka.clients.admin.AdminClient;
+import org.apache.kafka.clients.admin.AdminClientConfig;
+import org.apache.kafka.clients.admin.NewTopic;
+import org.apache.kafka.common.errors.TopicExistsException;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.event.EventListener;
+import org.springframework.kafka.annotation.EnableKafka;
+import org.springframework.kafka.config.TopicBuilder;
+import org.springframework.kafka.core.KafkaAdmin;
+import org.springframework.stereotype.Component;
+
+
+/*
+ * This is a convenience class that creates the standard topics used by the application.
+ * Auto-creating topics and state stores is usually acceptable for local development.
+ * Production environments usually have Kubernetes, Terraform or an equivalent tool
+ * create the topics.
+ */
+
+@Component
+@Slf4j
+public class TopicProvisioner {
+
+    private final KafkaAdmin kafkaAdmin;
+
+    @Autowired
+    public TopicProvisioner(KafkaAdmin kafkaAdmin) {
+        this.kafkaAdmin = kafkaAdmin;
+    }
+
+    @EventListener(ApplicationReadyEvent.class)
+    public void createTopics() {
+        try (AdminClient client = AdminClient.create(kafkaAdmin.getConfigurationProperties())) {
+            List<NewTopic> topics = Arrays.stream(Schema.ALL_TOPICS).map(this::createTopic).toList();
+            client.createTopics(topics).all().get(30, TimeUnit.SECONDS);
+        }
+        catch (ExecutionException e) {
+            if (e.getCause() instanceof TopicExistsException) {
+                log.info("Topics already exist");
+            } else {
+                log.error("Failed to create Kafka topics", e);
+            }
+        }
+        catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            log.error("Topic creation interrupted", e);
+        }
+        catch (TimeoutException e) {
+            log.error("Timed out waiting for topic creation", e);
+        }
+    }
+    /*
+     * The brokers' default number of partitions and replicas will be used
+     * if those values are not explicitly set here.
+     * For guidance on choosing the number of partitions, see:
+     * https://www.confluent.io/blog/how-choose-number-topics-partitions-kafka-cluster/
+     * https://www.confluent.io/blog/kafka-streams-tables-part-2-topics-partitions-and-storage-fundamentals/
+     */
+    private NewTopic createTopic(String topicName) {
+        return TopicBuilder.name(topicName).build();
+    }
+}
