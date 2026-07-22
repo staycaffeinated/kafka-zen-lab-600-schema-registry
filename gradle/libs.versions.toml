@@ -1,6 +1,7 @@
 [versions]
 archunit = '1.3.0'
 assertJ = '3.27.7'
+avro = '1.12.1'
 datafaker = '2.7.0'
 flyway = '12.10.0'
 flyway-test = '10.0.0'
@@ -40,6 +41,8 @@ apache-kafka-streams-test-utils = { module = "org.apache.kafka:kafka-streams-tes
 archunit-junit5 = { module = "com.tngtech.archunit:archunit-junit5", version.ref = "archunit" }
 
 assertJ = { module = "org.assertj:assertj-core", version.ref = "assertJ" }
+
+avro = { module = "org.apache.avro:avro", version.ref = "avro" }
 
 datafaker = { module = "net.datafaker:datafaker", version.ref = "datafaker" }
 
@@ -146,3 +149,5 @@ nebula-lint = { id = "nebula.lint", version.ref="nebulaLint" }
 sonar = { id = "org.sonarqube", version.ref = "sonar" }
 spring-boot = { id = "org.springframework.boot", version.ref="springBoot" }
 versions = { id = "com.github.ben-manes.versions", version.ref="versions" }
+# avro-plugin = { id = "com.github.davidmc24.gradle.plugin.avro", version="1.9.1"}
+bakdata-avro-plugin = {  id="com.bakdata.gradle.avro", version="2.0.0" }
