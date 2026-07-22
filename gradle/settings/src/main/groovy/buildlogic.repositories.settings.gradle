@@ -5,6 +5,8 @@ pluginManagement {
 
 dependencyResolutionManagement {
     repositories {
+        gradlePluginPortal()
         mavenCentral()
+        mavenLocal()
     }
 }
