@@ -1,26 +1,25 @@
 /*
-* Copyright 2026 [CopyrightOwner]
-*/
+ * Copyright 2026 [CopyrightOwner]
+ */
 package zen.kafka.infrastructure.utils;
-
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
 /**
-* Unit tests of the ResourceIdGenerator class
-*/
+ * Unit tests of the ResourceIdGenerator class
+ */
 @SuppressWarnings("all")
 class ResourceIdGeneratorTest {
 
     static ResourceIdGenerator randomSeriesUnderTest;
 
-
     @BeforeAll
     public static void setUpOneTime() {
-        randomSeriesUnderTest = new  ResourceIdGenerator();
+        randomSeriesUnderTest = new ResourceIdGenerator();
     }
 
     @Test
@@ -61,7 +60,6 @@ class ResourceIdGeneratorTest {
         assertThat(randomSeriesUnderTest.nextLong()).isNotNull();
     }
 
-
     @Test
     void shouldReturnResourceIds() {
         var resourceId = randomSeriesUnderTest.nextResourceId();
@@ -78,7 +76,10 @@ class ResourceIdGeneratorTest {
         var resourceId = randomSeriesUnderTest.nextNumericResourceId();
 
         // Our numeric resource Ids have an entropy of 160 bits, so they can reach a length of 49 digits.
-        assertThat(resourceId).isNotBlank().hasSizeBetween(ResourceIdGenerator.ENTROPY_STRING_LENGTH, ResourceIdGenerator.ENTROPY_MAX_NUMERIC_LENGTH);
+        assertThat(resourceId)
+                .isNotBlank()
+                .hasSizeBetween(
+                        ResourceIdGenerator.ENTROPY_STRING_LENGTH, ResourceIdGenerator.ENTROPY_MAX_NUMERIC_LENGTH);
         assertAllLettersOrDigits(resourceId);
     }
 
@@ -91,9 +92,8 @@ class ResourceIdGeneratorTest {
     /* ===================================== HELPER METHODS ====================================== */
 
     private static void assertAllLettersOrDigits(String value) {
-        value.chars().forEach(ch ->
-                assertThat(Character.isLetterOrDigit(ch))
-                    .as("Expected letter or digit but found '%c'", ch)
-                    .isTrue());
+        value.chars().forEach(ch -> assertThat(Character.isLetterOrDigit(ch))
+                .as("Expected letter or digit but found '%c'", ch)
+                .isTrue());
     }
 }

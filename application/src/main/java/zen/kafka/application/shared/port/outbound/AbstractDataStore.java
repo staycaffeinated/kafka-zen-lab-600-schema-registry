@@ -1,13 +1,12 @@
 /*
-* Copyright 2026 [CopyrightOwner]
-*/
+ * Copyright 2026 [CopyrightOwner]
+ */
 
 package zen.kafka.application.shared.port.outbound;
 
-import lombok.NonNull;
-
 import java.util.List;
 import java.util.Optional;
+import lombok.NonNull;
 
 /**
  * A DataStore encapsulates the business rules that concern
@@ -17,7 +16,7 @@ import java.util.Optional;
  * when persisting data are encapsulated.
  *
  * {@code T} is the Domain object type; for instance, {@code DataStore<Pet>}
-*/
+ */
 public interface AbstractDataStore<T> {
     /**
      * Find the Domain object having the given {@code resourceId}
@@ -27,24 +26,24 @@ public interface AbstractDataStore<T> {
     /**
      * Retrieve all instances of {@code T}.
      */
-     List<T> findAll();
+    List<T> findAll();
 
-     /**
-      * Insert {@code item} into the database, returning the persisted representation
-      * (for instance, a resourceId is assigned to an object when its persisted; that
-      * resourceId is passed back to the client to enable the client to recall the object).
-      */
-      T save(T item);
+    /**
+     * Insert {@code item} into the database, returning the persisted representation
+     * (for instance, a resourceId is assigned to an object when its persisted; that
+     * resourceId is passed back to the client to enable the client to recall the object).
+     */
+    T save(T item);
 
-      /**
-       * Update {@code item} in the database, returning the persisted representation.
-       * If an attempt is made to update a non-existent item, the returned {@code Optional} is empty.
-       */
-      Optional<T> update(T item);
+    /**
+     * Update {@code item} in the database, returning the persisted representation.
+     * If an attempt is made to update a non-existent item, the returned {@code Optional} is empty.
+     */
+    Optional<T> update(T item);
 
-      /**
-       * Delete the Domain object that has the given {@code resourceId}.
-       * Attempts to delete a non-existent object are quietly ignored.
-       */
-      Optional<T> deleteByResourceId(@NonNull String resourceId);
+    /**
+     * Delete the Domain object that has the given {@code resourceId}.
+     * Attempts to delete a non-existent object are quietly ignored.
+     */
+    Optional<T> deleteByResourceId(@NonNull String resourceId);
 }

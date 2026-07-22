@@ -1,6 +1,6 @@
 /*
-* Copyright 2026 [CopyrightOwner]
-*/
+ * Copyright 2026 [CopyrightOwner]
+ */
 package zen.kafka.adapter.inbound.web.validation;
 
 import jakarta.validation.ConstraintValidator;
@@ -39,7 +39,7 @@ public class ResourceIdValidator implements ConstraintValidator<ResourceId, Stri
 
     public boolean isValid(String value) {
         return value != null
-            && value.length() == ResourceIdFormat.RESOURCE_ID_LENGTH
-            && value.chars().allMatch(Character::isLetterOrDigit);
+                && value.length() == ResourceIdFormat.RESOURCE_ID_LENGTH
+                && value.chars().allMatch(Character::isLetterOrDigit);
     }
 }

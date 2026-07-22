@@ -1,11 +1,9 @@
 package zen.kafka.adapter.outbound.messaging.topology;
 
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
-import zen.kafka.adapter.outbound.messaging.topology.Schema;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
@@ -29,7 +27,6 @@ class TopicProvisionerTest {
     private MockedStatic<AdminClient> mockedAdminClient;
 
     private TopicProvisioner topicProvisioner;
-
 
     @BeforeEach
     @SuppressWarnings("unchecked")

@@ -1,15 +1,14 @@
 /*
-* Copyright 2026 [CopyrightOwner]
-*/
+ * Copyright 2026 [CopyrightOwner]
+ */
 package zen.kafka.infrastructure.utils;
-
-import zen.kafka.application.shared.port.outbound.ResourceIdSupplier;
-import zen.kafka.domain.shared.ResourceIdFormat;
-import lombok.NonNull;
 
 import java.math.BigInteger;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
+import lombok.NonNull;
+import zen.kafka.application.shared.port.outbound.ResourceIdSupplier;
+import zen.kafka.domain.shared.ResourceIdFormat;
 
 /**
  * This class produces secure random values. The {@code nextString()}
@@ -58,8 +57,8 @@ public class ResourceIdGenerator implements ResourceIdSupplier {
     private static final ResourceIdGenerator instance = new ResourceIdGenerator();
 
     /**
-    * Default constructor, which selects a default algorithm
-    */
+     * Default constructor, which selects a default algorithm
+     */
     public ResourceIdGenerator() {
         // Some candidate algorithms:
         // DRBG (deterministic random bit generator)
@@ -80,14 +79,16 @@ public class ResourceIdGenerator implements ResourceIdSupplier {
     public ResourceIdGenerator(@NonNull String algorithm) {
         SecureRandom sr;
         try {
-            sr =  SecureRandom.getInstance(algorithm);
+            sr = SecureRandom.getInstance(algorithm);
         } catch (NoSuchAlgorithmException e) {
             sr = new SecureRandom();
         }
         random = sr;
     }
 
-    public static ResourceIdGenerator instance() { return instance; }
+    public static ResourceIdGenerator instance() {
+        return instance;
+    }
 
     /**
      * Returns a secure random value with about 160 bits of entropy.
@@ -96,8 +97,10 @@ public class ResourceIdGenerator implements ResourceIdSupplier {
      */
     public String nextString() {
         // This technique allows a custom cipher alphabet and a fixed length, which are defined above.
-        return random.ints(ENTROPY_STRING_LENGTH, 0, CIPHER_ALPHABET.length()).mapToObj(CIPHER_ALPHABET::charAt)
-            .collect(StringBuilder::new, StringBuilder::append, StringBuilder::append).toString();
+        return random.ints(ENTROPY_STRING_LENGTH, 0, CIPHER_ALPHABET.length())
+                .mapToObj(CIPHER_ALPHABET::charAt)
+                .collect(StringBuilder::new, StringBuilder::append, StringBuilder::append)
+                .toString();
     }
 
     public String nextResourceId() {

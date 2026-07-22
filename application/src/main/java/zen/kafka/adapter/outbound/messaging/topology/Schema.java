@@ -1,7 +1,5 @@
 package zen.kafka.adapter.outbound.messaging.topology;
 
-import java.util.List;
-
 /*
  * This class enumerates the Topics and State Stores used by the application.
  * If you prefer another style of tracking your Topics and State Stores, you can
@@ -15,9 +13,7 @@ import java.util.List;
 })
 public class Schema {
 
-    public static final String[] ALL_TOPICS = {
-        Topics.ITEM_CREATED, Topics.ITEM_VALIDATED, Topics.ITEM_DLQ
-    };
+    public static final String[] ALL_TOPICS = {Topics.ITEM_CREATED, Topics.ITEM_VALIDATED, Topics.ITEM_DLQ};
 
     // These are the example topics. Change these to match your application.
     public static class Topics {

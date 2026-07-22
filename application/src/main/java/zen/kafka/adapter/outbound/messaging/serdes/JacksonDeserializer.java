@@ -1,13 +1,11 @@
 package zen.kafka.adapter.outbound.messaging.serdes;
 
-import tools.jackson.databind.json.JsonMapper;
-import jakarta.annotation.Nullable;
 import jakarta.annotation.Nonnull;
+import jakarta.annotation.Nullable;
 import java.util.Objects;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.common.serialization.Deserializer;
-import org.springframework.beans.factory.annotation.Autowired;
-
+import tools.jackson.databind.json.JsonMapper;
 
 @Slf4j
 public class JacksonDeserializer<T> implements Deserializer<T> {
@@ -20,7 +18,7 @@ public class JacksonDeserializer<T> implements Deserializer<T> {
      * Create a new JacksonDeserializer using a custom JsonMapper.
      * @param destinationClass the class of the object to deserialize to
      * @param jsonMapper the JsonMapper to use for deserialization
-    */
+     */
     public JacksonDeserializer(@Nonnull Class<T> destinationClass, @Nonnull JsonMapper jsonMapper) {
         this.destinationClass = Objects.requireNonNull(destinationClass, "The destinationClass must not be null");
         this.jsonMapper = Objects.requireNonNull(jsonMapper, "The ObjectMapper must not be null");
@@ -33,7 +31,6 @@ public class JacksonDeserializer<T> implements Deserializer<T> {
     public JacksonDeserializer(@Nonnull Class<T> destinationClass) {
         this(destinationClass, new JsonMapper());
     }
-
 
     @Override
     @Nullable

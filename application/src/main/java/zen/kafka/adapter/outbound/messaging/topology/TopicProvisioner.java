@@ -1,7 +1,5 @@
 package zen.kafka.adapter.outbound.messaging.topology;
 
-import zen.kafka.adapter.outbound.messaging.topology.Schema;
-import jakarta.annotation.PostConstruct;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
@@ -9,18 +7,14 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.clients.admin.AdminClient;
-import org.apache.kafka.clients.admin.AdminClientConfig;
 import org.apache.kafka.clients.admin.NewTopic;
 import org.apache.kafka.common.errors.TopicExistsException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
-import org.springframework.context.annotation.Bean;
 import org.springframework.context.event.EventListener;
-import org.springframework.kafka.annotation.EnableKafka;
 import org.springframework.kafka.config.TopicBuilder;
 import org.springframework.kafka.core.KafkaAdmin;
 import org.springframework.stereotype.Component;
-
 
 /*
  * This is a convenience class that creates the standard topics used by the application.
@@ -43,21 +37,19 @@ public class TopicProvisioner {
     @EventListener(ApplicationReadyEvent.class)
     public void createTopics() {
         try (AdminClient client = AdminClient.create(kafkaAdmin.getConfigurationProperties())) {
-            List<NewTopic> topics = Arrays.stream(Schema.ALL_TOPICS).map(this::createTopic).toList();
+            List<NewTopic> topics =
+                    Arrays.stream(Schema.ALL_TOPICS).map(this::createTopic).toList();
             client.createTopics(topics).all().get(30, TimeUnit.SECONDS);
-        }
-        catch (ExecutionException e) {
+        } catch (ExecutionException e) {
             if (e.getCause() instanceof TopicExistsException) {
                 log.info("Topics already exist");
             } else {
                 log.error("Failed to create Kafka topics", e);
             }
-        }
-        catch (InterruptedException e) {
+        } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             log.error("Topic creation interrupted", e);
-        }
-        catch (TimeoutException e) {
+        } catch (TimeoutException e) {
             log.error("Timed out waiting for topic creation", e);
         }
     }

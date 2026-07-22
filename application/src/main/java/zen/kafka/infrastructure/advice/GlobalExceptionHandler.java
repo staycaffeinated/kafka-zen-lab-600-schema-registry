@@ -1,15 +1,10 @@
 /*
-* Copyright 2026 [CopyrightOwner]
-*/
+ * Copyright 2026 [CopyrightOwner]
+ */
 package zen.kafka.infrastructure.advice;
-
-import zen.kafka.application.shared.exceptions.BadRequestException;
-import zen.kafka.application.shared.exceptions.ResourceNotFoundException;
-import zen.kafka.application.shared.exceptions.UnprocessableEntityException;
 
 import jakarta.validation.ConstraintViolation;
 import java.sql.SQLException;
-import java.util.Optional;
 import java.util.Set;
 import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.NonNull;
@@ -30,8 +25,9 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ArrayNode;
 import tools.jackson.databind.node.ObjectNode;
-
-
+import zen.kafka.application.shared.exceptions.BadRequestException;
+import zen.kafka.application.shared.exceptions.ResourceNotFoundException;
+import zen.kafka.application.shared.exceptions.UnprocessableEntityException;
 
 /**
  * Handles turning exceptions into RFC-7807 problem/json responses,
@@ -55,13 +51,14 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
-    public ResponseEntity<ProblemDetail> handleDataIntegrityViolationException(DataIntegrityViolationException exception) {
+    public ResponseEntity<ProblemDetail> handleDataIntegrityViolationException(
+            DataIntegrityViolationException exception) {
         return problemDescription("The request contains invalid data", exception);
     }
 
-
     @ExceptionHandler({jakarta.validation.ConstraintViolationException.class})
-    public ResponseEntity<ProblemDetail> handleConstraintViolationException(jakarta.validation.ConstraintViolationException exception) {
+    public ResponseEntity<ProblemDetail> handleConstraintViolationException(
+            jakarta.validation.ConstraintViolationException exception) {
         Set<ConstraintViolation<?>> constraintViolations = exception.getConstraintViolations();
         ProblemDetail problemDetail = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST);
 
@@ -78,11 +75,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             Object invalidValue = constraint.getInvalidValue();
 
             log.error(
-                "Constraint violation: {} on property {} with value {} in class {}",
-                message,
-                propertyPath,
-                invalidValue,
-                className);
+                    "Constraint violation: {} on property {} with value {} in class {}",
+                    message,
+                    propertyPath,
+                    invalidValue,
+                    className);
 
             objectNode.put("reason", message);
             // Since its common for REST parameters to be Optional, we unwrap the Optional for a cleaner message
@@ -122,7 +119,6 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return problemDescription(message, ex, HttpStatus.SERVICE_UNAVAILABLE);
     }
 
-
     /**
      * Handle Exception, handle generic Exception.class
      *
@@ -130,15 +126,17 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
      * @return a ResponseEntity with a body containing the problem description
      */
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
-    public ResponseEntity<ProblemDetail> handleMethodArgumentTypeMismatch(MethodArgumentTypeMismatchException ex, WebRequest request) {
+    public ResponseEntity<ProblemDetail> handleMethodArgumentTypeMismatch(
+            MethodArgumentTypeMismatchException ex, WebRequest request) {
         String message = "Invalid parameter in the request";
 
         // If the value and class are provided, write a detailed message
         Object value = ex.getValue();
         Class<?> klass = ex.getRequiredType();
         if (value != null && klass != null)
-        message = String.format("The parameter '%s' with value '%s' could not be converted to type '%s'",
-        ex.getName(), value, klass.getSimpleName());
+            message = String.format(
+                    "The parameter '%s' with value '%s' could not be converted to type '%s'",
+                    ex.getName(), value, klass.getSimpleName());
 
         return problemDescription(message, ex);
     }
@@ -189,11 +187,10 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
      */
     @Override
     protected ResponseEntity<@NonNull Object> handleMissingServletRequestParameter(
-                                MissingServletRequestParameterException ex,
-                                HttpHeaders headers,
-                                HttpStatusCode status,
-                                WebRequest request)
-    {
+            MissingServletRequestParameterException ex,
+            HttpHeaders headers,
+            HttpStatusCode status,
+            WebRequest request) {
 
         String title = String.format("Missing request parameter '%s'", ex.getParameterName());
         ProblemDetail pd = ProblemDetail.forStatus(status);
@@ -201,7 +198,6 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         pd.setTitle(title);
         return ResponseEntity.status(status).body(pd);
     }
-
 
     /**
      * Build a Problem/JSON description with HttpStatus: 422 (unprocessable entity)
@@ -226,4 +222,3 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return ResponseEntity.status(status).body(pd);
     }
 }
-

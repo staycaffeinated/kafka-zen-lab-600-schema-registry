@@ -1,24 +1,15 @@
 /*
-* Copyright 2026 [CopyrightOwner]
-*/
+ * Copyright 2026 [CopyrightOwner]
+ */
 package zen.kafka.infrastructure.config;
 
-import tools.jackson.databind.DeserializationFeature;
-import tools.jackson.databind.SerializationFeature;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.converter.HttpMessageConverter;
-import org.springframework.http.converter.json.AbstractJackson2HttpMessageConverter;
-import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-import java.util.List;
-import java.util.Optional;
-
 @Configuration
-@SuppressWarnings({
-    "java:S6857" // false positive; property names may contain dashes
+@SuppressWarnings({"java:S6857" // false positive; property names may contain dashes
 })
 public class WebMvcConfiguration implements WebMvcConfigurer {
 
@@ -30,16 +21,16 @@ public class WebMvcConfiguration implements WebMvcConfigurer {
      * The default, localhost, is usually suitable for development.
      *
      * There are no other dependencies on this property name; rename it if you want.
-    */
+     */
     @Value("${application.cors.allowed-origins:http://*.localhost}")
     private String allowedOriginsPattern;
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")
-            .allowedMethods("GET", "POST", "PUT", "DELETE", "HEAD", "OPTIONS")
-            .allowedHeaders("*")
-            .allowCredentials(true)
-            .allowedOriginPatterns(allowedOriginsPattern);
+                .allowedMethods("GET", "POST", "PUT", "DELETE", "HEAD", "OPTIONS")
+                .allowedHeaders("*")
+                .allowCredentials(true)
+                .allowedOriginPatterns(allowedOriginsPattern);
     }
 }

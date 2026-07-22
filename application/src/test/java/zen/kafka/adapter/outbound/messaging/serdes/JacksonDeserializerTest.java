@@ -11,7 +11,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullSource;
 import tools.jackson.databind.json.JsonMapper;
 
-
 class JacksonDeserializerTest {
 
     JsonMapper jsonMapper = new JsonMapper();
@@ -46,8 +45,8 @@ class JacksonDeserializerTest {
             try (JacksonDeserializer<TestObject> deserializer = new JacksonDeserializer<>(TestObject.class)) {
                 byte[] wrongStructure = "{\"wrongField\":\"value\",\"anotherWrongField\":123}".getBytes();
                 TestObject actual = deserializer.deserialize("fake-topic", wrongStructure);
-                assertThat(actual).isNotNull();         // an object is returned
-                assertThat(actual.title()).isNull();    // but its fields are null
+                assertThat(actual).isNotNull(); // an object is returned
+                assertThat(actual.title()).isNull(); // but its fields are null
                 assertThat(actual.description()).isNull();
             }
         }
@@ -78,5 +77,4 @@ class JacksonDeserializerTest {
      * Helper classes
      */
     record TestObject(String title, String description) implements java.io.Serializable {}
-
 }

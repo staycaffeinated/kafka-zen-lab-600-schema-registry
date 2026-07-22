@@ -1,11 +1,10 @@
 /*
-* Copyright 2026 [CopyrightOwner]
-*/
+ * Copyright 2026 [CopyrightOwner]
+ */
 package zen.kafka.common.persistence;
 
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
-
 
 public interface RegisterDatabaseProperties {
 
@@ -26,5 +25,4 @@ public interface RegisterDatabaseProperties {
         registry.add("spring.jpa.show-sql", () -> "true");
         registry.add("spring.jpa.properties.hibernate.format_sql", () -> "true");
     }
-
 }

@@ -1,14 +1,12 @@
-
 package zen.kafka.adapter.outbound.messaging.serdes;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import tools.jackson.databind.json.JsonMapper;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
 import java.util.Objects;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.common.errors.SerializationException;
 import org.apache.kafka.common.serialization.Serializer;
+import tools.jackson.databind.json.JsonMapper;
 
 @Slf4j
 public class JacksonSerializer<T> implements Serializer<T> {

@@ -1,15 +1,14 @@
 package zen.kafka.adapter.outbound.messaging.serdes;
 
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import tools.jackson.databind.json.JsonMapper;
 import org.apache.kafka.common.errors.SerializationException;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullSource;
+import tools.jackson.databind.json.JsonMapper;
 
 class JacksonSerializerTest {
 
@@ -33,7 +32,6 @@ class JacksonSerializerTest {
             assertThat(actual.description).isEqualTo(expected.description());
         }
     }
-
 
     @Nested
     class EdgeCases {
@@ -67,13 +65,9 @@ class JacksonSerializerTest {
     /* ---------------------------------------------------------------------------------
      * HELPER CLASSES
      * --------------------------------------------------------------------------------- */
-     record TestObject(String title, String description) {}
+    record TestObject(String title, String description) {}
 
-     static class SelfReferencingObject {
-         public SelfReferencingObject self;
-     }
-
+    static class SelfReferencingObject {
+        public SelfReferencingObject self;
+    }
 }
-
-
-

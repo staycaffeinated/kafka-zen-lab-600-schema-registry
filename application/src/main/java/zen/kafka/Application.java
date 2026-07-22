@@ -1,6 +1,6 @@
 /*
-* Copyright 2026 [CopyrightOwner]
-*/
+ * Copyright 2026 [CopyrightOwner]
+ */
 package zen.kafka;
 
 import org.springframework.boot.SpringApplication;

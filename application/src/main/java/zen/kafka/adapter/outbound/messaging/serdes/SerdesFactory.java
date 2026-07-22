@@ -1,11 +1,9 @@
-
 package zen.kafka.adapter.outbound.messaging.serdes;
 
-import tools.jackson.databind.json.JsonMapper;
 import jakarta.annotation.Nonnull;
 import java.util.Objects;
-import org.apache.kafka.common.serialization.Serde;
 import org.springframework.stereotype.Component;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
  * This returns `Serde` instances, which have both the serializer and deserializer
@@ -18,9 +16,9 @@ import org.springframework.stereotype.Component;
  */
 @Component
 @SuppressWarnings({
-    "java:S125",    // allow code examples in comment blocks
-    "java:S1068",   // the unused objectMapper will get used once Serdes instances are added
-    "java:S100"     // allow capitalized method names
+    "java:S125", // allow code examples in comment blocks
+    "java:S1068", // the unused objectMapper will get used once Serdes instances are added
+    "java:S100" // allow capitalized method names
 })
 public class SerdesFactory {
 

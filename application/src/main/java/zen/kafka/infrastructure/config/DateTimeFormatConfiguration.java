@@ -1,6 +1,6 @@
 /*
-* Copyright 2026 [CopyrightOwner]
-*/
+ * Copyright 2026 [CopyrightOwner]
+ */
 
 package zen.kafka.infrastructure.config;
 
@@ -10,8 +10,8 @@ import org.springframework.format.datetime.standard.DateTimeFormatterRegistrar;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
-* Configure the converters to use the ISO format for dates by default.
-*/
+ * Configure the converters to use the ISO format for dates by default.
+ */
 @Configuration
 public class DateTimeFormatConfiguration implements WebMvcConfigurer {
 

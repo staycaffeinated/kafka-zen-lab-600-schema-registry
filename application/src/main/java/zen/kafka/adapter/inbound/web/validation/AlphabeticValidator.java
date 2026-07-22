@@ -1,6 +1,6 @@
 /*
-* Copyright 2026 [CopyrightOwner]
-*/
+ * Copyright 2026 [CopyrightOwner]
+ */
 package zen.kafka.adapter.inbound.web.validation;
 
 import jakarta.validation.ConstraintValidator;
@@ -24,5 +24,5 @@ public class AlphabeticValidator implements ConstraintValidator<Alphabetic, Stri
     @Override
     public boolean isValid(String value, ConstraintValidatorContext context) {
         return value != null && value.chars().allMatch(Character::isAlphabetic);
-        }
+    }
 }

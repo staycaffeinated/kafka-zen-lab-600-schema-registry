@@ -1,13 +1,11 @@
 /*
-* Copyright 2026 [CopyrightOwner]
-*/
+ * Copyright 2026 [CopyrightOwner]
+ */
 package zen.kafka.adapter.inbound.web.validation;
-
-import org.springframework.util.ObjectUtils;
 
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
-import java.util.regex.Pattern;
+import org.springframework.util.ObjectUtils;
 
 /**
  * Verifies that a search-by-text parameter only contains valid characters.

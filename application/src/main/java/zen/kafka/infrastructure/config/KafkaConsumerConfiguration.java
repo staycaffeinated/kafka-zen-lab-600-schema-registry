@@ -1,6 +1,6 @@
 /*
-* Copyright 2026 [CopyrightOwner]
-*/
+ * Copyright 2026 [CopyrightOwner]
+ */
 package zen.kafka.infrastructure.config;
 
 import lombok.extern.slf4j.Slf4j;
@@ -40,19 +40,17 @@ public class KafkaConsumerConfiguration {
         return factory;
     }
 
-
     private DefaultErrorHandler buildErrorHandler() {
         var handler = new DefaultErrorHandler(
                 (consumerRecord, exception) -> log.error(
-                "Non-retriable error: topic={} partition={} offset={} key={}",
-                consumerRecord.topic(),
-                consumerRecord.partition(),
-                consumerRecord.offset(),
-                consumerRecord.key(),
-                exception),
-            new FixedBackOff(1_000L, 3L));
+                        "Non-retriable error: topic={} partition={} offset={} key={}",
+                        consumerRecord.topic(),
+                        consumerRecord.partition(),
+                        consumerRecord.offset(),
+                        consumerRecord.key(),
+                        exception),
+                new FixedBackOff(1_000L, 3L));
         handler.addNotRetryableExceptions(IllegalArgumentException.class, NullPointerException.class);
         return handler;
     }
-
 }

@@ -1,6 +1,6 @@
 /*
-* Copyright 2026 [CopyrightOwner]
-*/
+ * Copyright 2026 [CopyrightOwner]
+ */
 
 package zen.kafka.infrastructure.config;
 
@@ -11,25 +11,19 @@ import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.SerializationFeature;
 import tools.jackson.databind.json.JsonMapper;
 
-
 @Configuration
 @Slf4j
-@SuppressWarnings({
-    "java:S125" // allow code examples in comment blocks
+@SuppressWarnings({"java:S125" // allow code examples in comment blocks
 })
 public class JacksonConfiguration {
 
     @Bean
     public ObjectMapper objectMapper() {
-        return JsonMapper.builder()
-            .findAndAddModules()
-            .build();
+        return JsonMapper.builder().findAndAddModules().build();
     }
 
     @Bean
     JsonMapper jsonMapper(JsonMapper.Builder builder) {
-        return builder
-            .enable(SerializationFeature.INDENT_OUTPUT)
-            .build();
+        return builder.enable(SerializationFeature.INDENT_OUTPUT).build();
     }
 }

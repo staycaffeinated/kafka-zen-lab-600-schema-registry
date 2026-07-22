@@ -1,6 +1,6 @@
 /*
-* Copyright 2026 [CopyrightOwner]
-*/
+ * Copyright 2026 [CopyrightOwner]
+ */
 package zen.kafka.adapter.shared.outbound;
 
 import org.springframework.core.convert.converter.Converter;
@@ -12,6 +12,6 @@ import org.springframework.core.convert.converter.Converter;
  * of an entity can be updated. To have a consistent style of applying updates
  * to the EJBs, this interface is introduced.
  */
-public interface UpdateAwareConverter<S,T> extends Converter<S,T> {
+public interface UpdateAwareConverter<S, T> extends Converter<S, T> {
     T copyUpdates(S source, T target);
 }

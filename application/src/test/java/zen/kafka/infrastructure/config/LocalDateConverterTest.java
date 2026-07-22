@@ -1,29 +1,28 @@
 /*
-* Copyright 2026 [CopyrightOwner]
-*/
+ * Copyright 2026 [CopyrightOwner]
+ */
 package zen.kafka.infrastructure.config;
-
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
-
-import java.time.DateTimeException;
-import java.time.LocalDate;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.time.DateTimeException;
+import java.time.LocalDate;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
 /**
-* LocalDateConverterTest
-*/
+ * LocalDateConverterTest
+ */
 class LocalDateConverterTest {
 
-LocalDateConverter converterUnderTest = new LocalDateConverter();
+    LocalDateConverter converterUnderTest = new LocalDateConverter();
 
-@Test
-void testNullArgument() {
-assertThrows(NullPointerException.class, () -> converterUnderTest.convert(null));
-}
+    @Test
+    void testNullArgument() {
+        assertThrows(NullPointerException.class, () -> converterUnderTest.convert(null));
+    }
 
     @Test
     void testBlankArgument() {
@@ -32,11 +31,12 @@ assertThrows(NullPointerException.class, () -> converterUnderTest.convert(null))
     }
 
     @ParameterizedTest
-    @CsvSource(value = {
-    "2022-31-12", // yyyy-dd-MM is not a supported format
-    "2022-Apr-01",
-    "2021" // the year and nothing else is not allowed
-    })
+    @CsvSource(
+            value = {
+                "2022-31-12", // yyyy-dd-MM is not a supported format
+                "2022-Apr-01",
+                "2021" // the year and nothing else is not allowed
+            })
     void testInvalidFormats(String invalidDates) {
         // Invalid formats should raise DateTimeException
         assertThrows(DateTimeException.class, () -> converterUnderTest.convert(invalidDates));
@@ -46,12 +46,7 @@ assertThrows(NullPointerException.class, () -> converterUnderTest.convert(null))
      * Valid formats are: dd-MM-yyyy", "yyyy-MM-dd"
      */
     @ParameterizedTest
-    @CsvSource(value = {
-        "31-12-2022",
-        "2022-12-31",
-        "28-02-2022",
-        "2022-02-28"
-    })
+    @CsvSource(value = {"31-12-2022", "2022-12-31", "28-02-2022", "2022-02-28"})
     void testValidFormats(String candidate) {
         LocalDate converted = converterUnderTest.convert(candidate);
         // Since all the test dates are for 2022, check the year

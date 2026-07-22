@@ -1,13 +1,12 @@
 /*
-* Copyright 2026 [CopyrightOwner]
-*/
+ * Copyright 2026 [CopyrightOwner]
+ */
 package zen.kafka.infrastructure.advice;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-import zen.kafka.application.shared.exceptions.*;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
@@ -35,10 +34,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.TransactionSystemException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.context.request.WebRequest;
-import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.server.ResponseStatusException;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ArrayNode;
+import zen.kafka.application.shared.exceptions.*;
 
 /**
  * Unit tests of GlobalExceptionHandler
@@ -64,7 +64,6 @@ class GlobalExceptionHandlerTest {
         // Check the problem body for a status field matching the http status code
         assertThat(response.getBody().getStatus()).isEqualTo(HttpStatus.UNPROCESSABLE_CONTENT.value());
     }
-
 
     /**
      * Test the condition the server raised a DataIntegrityViolation
@@ -106,7 +105,8 @@ class GlobalExceptionHandlerTest {
         when(ex.getValue()).thenReturn("-badValue-");
         when(ex.getParameter()).thenReturn(parameter);
 
-        ResponseEntity<ProblemDetail> response = exceptionHandlerUnderTest.handleMethodArgumentTypeMismatch(ex, webRequest);
+        ResponseEntity<ProblemDetail> response =
+                exceptionHandlerUnderTest.handleMethodArgumentTypeMismatch(ex, webRequest);
         assertThat(response).isNotNull();
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.UNPROCESSABLE_CONTENT);
     }
@@ -168,7 +168,6 @@ class GlobalExceptionHandlerTest {
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
     }
 
-
     /**
      * Test our catch-all handler
      */
@@ -201,8 +200,8 @@ class GlobalExceptionHandlerTest {
         HttpHeaders headers = new HttpHeaders();
         WebRequest webRequest = Mockito.mock(WebRequest.class);
 
-        ResponseEntity<Object> response = exceptionHandlerUnderTest.handleMissingServletRequestParameter(
-                                ex, headers, status, webRequest);
+        ResponseEntity<Object> response =
+                exceptionHandlerUnderTest.handleMissingServletRequestParameter(ex, headers, status, webRequest);
 
         assertThat(response).isNotNull();
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
@@ -217,7 +216,8 @@ class GlobalExceptionHandlerTest {
 
         var webRequest = Mockito.mock(WebRequest.class);
 
-        ResponseEntity<ProblemDetail> response = exceptionHandlerUnderTest.handleMethodArgumentTypeMismatch(ex, webRequest);
+        ResponseEntity<ProblemDetail> response =
+                exceptionHandlerUnderTest.handleMethodArgumentTypeMismatch(ex, webRequest);
         assertThat(response).isNotNull();
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.UNPROCESSABLE_CONTENT);
     }
@@ -231,8 +231,8 @@ class GlobalExceptionHandlerTest {
 
         var webRequest = Mockito.mock(WebRequest.class);
 
-        ResponseEntity<ProblemDetail> response = exceptionHandlerUnderTest.handleMethodArgumentTypeMismatch(ex,
-        webRequest);
+        ResponseEntity<ProblemDetail> response =
+                exceptionHandlerUnderTest.handleMethodArgumentTypeMismatch(ex, webRequest);
         assertThat(response).isNotNull();
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.UNPROCESSABLE_CONTENT);
     }
@@ -246,7 +246,8 @@ class GlobalExceptionHandlerTest {
 
         var webRequest = Mockito.mock(WebRequest.class);
 
-        ResponseEntity<ProblemDetail> response = exceptionHandlerUnderTest.handleMethodArgumentTypeMismatch(ex, webRequest);
+        ResponseEntity<ProblemDetail> response =
+                exceptionHandlerUnderTest.handleMethodArgumentTypeMismatch(ex, webRequest);
         assertThat(response).isNotNull();
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.UNPROCESSABLE_CONTENT);
     }
@@ -257,14 +258,14 @@ class GlobalExceptionHandlerTest {
         ValidatorFactory factory = Validation.buildDefaultValidatorFactory();
         ConstraintViolationException exception = getConstraintViolationException(factory, sampleObject);
 
-        ResponseEntity<ProblemDetail> response = exceptionHandlerUnderTest.handleConstraintViolationException(exception);
+        ResponseEntity<ProblemDetail> response =
+                exceptionHandlerUnderTest.handleConstraintViolationException(exception);
 
         assertThat(response).isNotNull();
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
         ProblemDetail problemDetail = response.getBody();
         assertThat(problemDetail).isNotNull();
     }
-
 
     /**
      * dotIndex < 0: field-level constraint produces a path with no dot (e.g. "name"),
@@ -282,7 +283,8 @@ class GlobalExceptionHandlerTest {
         assertThat(fullPath).doesNotContain(".");
 
         ConstraintViolationException exception = new ConstraintViolationException(violations);
-        ResponseEntity<ProblemDetail> response = exceptionHandlerUnderTest.handleConstraintViolationException(exception);
+        ResponseEntity<ProblemDetail> response =
+                exceptionHandlerUnderTest.handleConstraintViolationException(exception);
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
         ArrayNode errors = (ArrayNode) response.getBody().getProperties().get("errors");
@@ -295,8 +297,8 @@ class GlobalExceptionHandlerTest {
      * dotIndex >= 0: method-parameter constraint produces a path like "process.name", ]
      * so the handler truncates at the dot and stores only "process"
      */
-     @Test
-     void whenConstraintViolationPathHasDot_expectPathTruncatedBeforeDot() throws NoSuchMethodException {
+    @Test
+    void whenConstraintViolationPathHasDot_expectPathTruncatedBeforeDot() throws NoSuchMethodException {
         ValidatorFactory factory = Validation.buildDefaultValidatorFactory();
         ExecutableValidator executableValidator = factory.getValidator().forExecutables();
 
@@ -306,14 +308,15 @@ class GlobalExceptionHandlerTest {
         ConstrainedParamService service = new ConstrainedParamService();
         Method method = ConstrainedParamService.class.getMethod("process", String.class);
         Set<ConstraintViolation<ConstrainedParamService>> violations =
-        executableValidator.validateParameters(service, method, new Object[] {null});
+                executableValidator.validateParameters(service, method, new Object[] {null});
 
         assertThat(violations).hasSize(1);
         String fullPath = violations.iterator().next().getPropertyPath().toString();
         assertThat(fullPath).contains(".");
 
         ConstraintViolationException exception = new ConstraintViolationException(violations);
-        ResponseEntity<ProblemDetail> response = exceptionHandlerUnderTest.handleConstraintViolationException(exception);
+        ResponseEntity<ProblemDetail> response =
+                exceptionHandlerUnderTest.handleConstraintViolationException(exception);
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
         ArrayNode errors = (ArrayNode) response.getBody().getProperties().get("errors");
@@ -321,84 +324,89 @@ class GlobalExceptionHandlerTest {
         // handler must store only the part before the first dot
         String expectedTruncated = fullPath.substring(0, fullPath.indexOf('.'));
         assertThat(errors.get(0).get("method").asString()).isEqualTo(expectedTruncated);
-     }
-
+    }
 
     /* =======================================================================================
      * HELPER METHODS
      * ======================================================================================= */
 
-     static Stream<Arguments> provideSampleObject() {
-         // example of bad data
-         SampleObject sample1 = new SampleObject("abc123", 12, false, "1234568", -1);
-         // example of null data
-         SampleObject sample2 = new SampleObject(null, 12, false, null, -1);
+    static Stream<Arguments> provideSampleObject() {
+        // example of bad data
+        SampleObject sample1 = new SampleObject("abc123", 12, false, "1234568", -1);
+        // example of null data
+        SampleObject sample2 = new SampleObject(null, 12, false, null, -1);
 
-         return Stream.of(Arguments.of(sample1), Arguments.of(sample2));
-     }
+        return Stream.of(Arguments.of(sample1), Arguments.of(sample2));
+    }
 
-     private static ConstraintViolationException getConstraintViolationException(ValidatorFactory factory, SampleObject ts)
-     {
-         jakarta.validation.Validator validator = factory.getValidator();
-         // Invoke validate() to trigger the validation
-         Set<ConstraintViolation<SampleObject>> violations = validator.validate(ts);
-         // Create an exception that wraps the constraint violations
-         return new ConstraintViolationException(violations);
-     }
+    private static ConstraintViolationException getConstraintViolationException(
+            ValidatorFactory factory, SampleObject ts) {
+        jakarta.validation.Validator validator = factory.getValidator();
+        // Invoke validate() to trigger the validation
+        Set<ConstraintViolation<SampleObject>> violations = validator.validate(ts);
+        // Create an exception that wraps the constraint violations
+        return new ConstraintViolationException(violations);
+    }
 
-     private static class SingleFieldBean {
-         @NotNull(message = "name must not be null")
-         final String name;
+    private static class SingleFieldBean {
+        @NotNull(message = "name must not be null")
+        final String name;
 
-         SingleFieldBean(String name) {
-             this.name = name;
-         }
-     }
+        SingleFieldBean(String name) {
+            this.name = name;
+        }
+    }
 
-     public static class ConstrainedParamService {
+    public static class ConstrainedParamService {
         public void process(@NotNull(message = "name must not be null") String name) {
             // no-op method
         }
-     }
+    }
 
-     /**
-      * A sample class that contains validation annotations.
-      * Instances of this class can be used to verify how validation errors are handled
-      * and how the ProblemDetail is populated.
-      * <p>
-      * This is borrowed from:
-      * https://www.geeksforgeeks.org/spring-boot-data-and-field-validation-using-jakarta-validation-constraints/
-      */
-      private static class SampleObject {
-          public interface AllLevels {}
-          public interface Junior {}
-          public interface MidSenior {}
-          public interface Senior {}
+    /**
+     * A sample class that contains validation annotations.
+     * Instances of this class can be used to verify how validation errors are handled
+     * and how the ProblemDetail is populated.
+     * <p>
+     * This is borrowed from:
+     * https://www.geeksforgeeks.org/spring-boot-data-and-field-validation-using-jakarta-validation-constraints/
+     */
+    private static class SampleObject {
+        public interface AllLevels {}
 
-          @Size(min = 5, max = 20, message = "Name must be between 5 and 20 characters long")
-          @Pattern(regexp = "[0-9]", message = "Name must not contain numbers")
-          @NotBlank(message = "Name is a mandatory field")
-          final String name;
+        public interface Junior {}
 
-          @Min(value = 5, groups = Junior.class, message = "Junior level requires at least 5 years of experience")
-          @Min(value = 10,groups = MidSenior.class, message = "Mid-Senior level requires at least 10 years of experience")
-          @Min(value = 15, groups = Senior.class, message = "Senior level requires at least 15 years of experience")
-          final int exp;
+        public interface MidSenior {}
 
-          @AssertTrue(message = "You are not an admin")
-          final boolean isAdmin;
+        public interface Senior {}
 
-          @Pattern(regexp = "\\d{10}", message = "Mobile number must have exactly 10 digits")
-          final String mobilNumber;
+        @Size(min = 5, max = 20, message = "Name must be between 5 and 20 characters long")
+        @Pattern(regexp = "[0-9]", message = "Name must not contain numbers")
+        @NotBlank(message = "Name is a mandatory field")
+        final String name;
 
-          final Optional<@Min(value = 0, message = "Weight must be at least 0") Long> weight;
+        @Min(value = 5, groups = Junior.class, message = "Junior level requires at least 5 years of experience")
+        @Min(
+                value = 10,
+                groups = MidSenior.class,
+                message = "Mid-Senior level requires at least 10 years of experience")
+        @Min(value = 15, groups = Senior.class, message = "Senior level requires at least 15 years of experience")
+        final int exp;
 
-          public SampleObject(String name, int exp, boolean isAdmin, String mobilNumber, long weight) {
-              this.name = name;
-              this.exp = exp;
-              this.isAdmin = isAdmin;
-              this.mobilNumber = mobilNumber;
-              this.weight = Optional.of(weight);
-          }
-     }
+        @AssertTrue(message = "You are not an admin")
+        final boolean isAdmin;
+
+        @Pattern(regexp = "\\d{10}", message = "Mobile number must have exactly 10 digits")
+        final String mobilNumber;
+
+        final Optional<@Min(value = 0, message = "Weight must be at least 0") Long> weight;
+
+        public SampleObject(String name, int exp, boolean isAdmin, String mobilNumber, long weight) {
+            this.name = name;
+            this.exp = exp;
+            this.isAdmin = isAdmin;
+            this.mobilNumber = mobilNumber;
+            this.weight = Optional.of(weight);
+        }
+    }
 }
