@@ -1,4 +1,42 @@
 package zen.kafka.application.services;
 
-public class MessageDeliveryServiceTest {
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+
+import java.util.concurrent.ScheduledExecutorService;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import zen.kafka.adapter.inbound.suppliers.OrderEventSupplier;
+import zen.kafka.adapter.outbound.messaging.OrderEventPublisher;
+
+@ExtendWith(MockitoExtension.class)
+class MessageDeliveryServiceTest {
+
+    MessageDeliveryService serviceUnderTest;
+
+    @Mock
+    OrderEventSupplier mockSupplier;
+
+    @Mock
+    OrderEventPublisher mockPublisher;
+
+    @Mock
+    ScheduledExecutorService scheduler;
+
+    @BeforeEach
+    void setUp() {
+        serviceUnderTest = new MessageDeliveryService(mockPublisher, scheduler, mockSupplier);
+    }
+
+    @Test
+    void shouldPublishMessages() {
+        serviceUnderTest.publishMessages();
+
+        verify(mockSupplier, times(1)).nextEvent();
+        verify(mockPublisher, times(1)).publish(any());
+    }
 }
