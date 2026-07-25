@@ -20,19 +20,19 @@ import org.springframework.util.backoff.FixedBackOff;
 @Configuration
 @Slf4j
 public class KafkaConsumerConfiguration {
-    private final ConsumerFactory<String, String> consumerFactory;
+    private final ConsumerFactory<String, Object> consumerFactory;
     private final int concurrency;
 
     public KafkaConsumerConfiguration(
-            ConsumerFactory<String, String> consumerFactory,
+            ConsumerFactory<String, Object> consumerFactory,
             @Value("${spring.kafka.listener.concurrency:1}") int concurrency) {
         this.consumerFactory = consumerFactory;
         this.concurrency = concurrency;
     }
 
     @Bean
-    public ConcurrentKafkaListenerContainerFactory<String, String> kafkaListenerContainerFactory() {
-        var factory = new ConcurrentKafkaListenerContainerFactory<String, String>();
+    public ConcurrentKafkaListenerContainerFactory<String, Object> kafkaListenerContainerFactory() {
+        var factory = new ConcurrentKafkaListenerContainerFactory<String, Object>();
         factory.setConsumerFactory(consumerFactory);
         factory.setConcurrency(concurrency);
         factory.getContainerProperties().setAckMode(ContainerProperties.AckMode.MANUAL_IMMEDIATE);
