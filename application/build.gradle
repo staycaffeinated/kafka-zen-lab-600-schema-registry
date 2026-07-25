@@ -24,6 +24,7 @@ dependencies {
     developmentOnly libs.spring.devtools
 
     implementation libs.avro
+    implementation libs.kafka.avro.serializer
 
     implementation libs.spring.boot.autoconfigure
     implementation libs.spring.boot.starter.actuator
