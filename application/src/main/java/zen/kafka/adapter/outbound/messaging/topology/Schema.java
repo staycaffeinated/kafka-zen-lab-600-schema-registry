@@ -13,13 +13,13 @@ package zen.kafka.adapter.outbound.messaging.topology;
 })
 public class Schema {
 
-    public static final String[] ALL_TOPICS = {Topics.ITEM_CREATED, Topics.ITEM_VALIDATED, Topics.ITEM_DLQ};
+    public static final String[] ALL_TOPICS = {Topics.ORDERS_RECEIVED, Topics.ORDERS_VALIDATED, Topics.ORDERS_DLQ};
 
     // These are the example topics. Change these to match your application.
     public static class Topics {
-        public static final String ITEM_CREATED = "example-app.items.created";
-        public static final String ITEM_VALIDATED = "example-app.items.validated";
-        public static final String ITEM_DLQ = "example-app.items.dlq";
+        public static final String ORDERS_RECEIVED = "example-app.orders.received";
+        public static final String ORDERS_VALIDATED = "example-app.orders.validated";
+        public static final String ORDERS_DLQ = "example-app.items.dlq";
 
         private Topics() {
             // sealed

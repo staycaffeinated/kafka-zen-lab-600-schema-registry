@@ -40,6 +40,7 @@ dependencies {
     implementation libs.spring.boot.starter.kafka
     implementation libs.apache.kafka.streams
     implementation libs.jackson.datatype.jsr310
+    implementation libs.datafaker
 
     // Optional: This reports out-of-date property names
     runtimeOnly libs.spring.boot.properties.migrator

@@ -3,7 +3,8 @@
 # These property names (and values, of course) can be changed to your liking.
 # -------------------------------------------------------------------------------------------------------
 application:
-  default-page-limit: 25
+  executor:
+    threadPoolSize: 5
 
 # -------------------------------------------------------------------------------------------------------
 # Spring properties

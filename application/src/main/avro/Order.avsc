@@ -3,17 +3,51 @@
   "name": "Order",
   "namespace": "zen.kafka.adapter.shared.avro",
   "fields": [
-    { "name": "order_id", "type": "string" },
-    { "name": "customer_id", "type": "string" },
-    { "name": "total_cents", "type": "long" },
-    { "name": "currency", "type": "string", "default": "USD" },
-    { "name": "created_at_ms", "type": "long" },
+    {
+      "name": "order_id",
+      "type": "string"
+    },
+    {
+      "name": "customer_id",
+      "type": "string"
+    },
+    {
+      "name": "product_id",
+      "type": "string"
+    },
+    {
+      "name": "quantity",
+      "type": "int"
+    },
+    {
+      "name": "price",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 10,
+        "scale": 2
+      }
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "default": "USD"
+    },
+    {
+      "name": "created_at_ms",
+      "type": "long"
+    },
     {
       "name": "status",
       "type": {
         "type": "enum",
         "name": "OrderStatus",
-        "symbols": ["PENDING", "PAID", "SHIPPED", "CANCELLED"]
+        "symbols": [
+          "PENDING",
+          "PAID",
+          "SHIPPED",
+          "CANCELLED"
+        ]
       },
       "default": "PENDING"
     }
