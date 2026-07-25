@@ -3,7 +3,9 @@ package zen.kafka.application.services;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ScheduledExecutorService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -30,6 +32,7 @@ class MessageDeliveryServiceTest {
 
     @BeforeEach
     void setUp() {
+        when(mockPublisher.publish(any())).thenReturn(CompletableFuture.completedFuture(null));
         serviceUnderTest = new MessageDeliveryService(mockPublisher, scheduler, mockSupplier);
     }
 

@@ -1,10 +1,11 @@
 package zen.kafka.adapter.outbound.messaging;
 
+import java.util.concurrent.CompletableFuture;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import zen.kafka.adapter.shared.avro.Order;
-import zen.kafka.domain.events.OrderEvent;
 import zen.kafka.application.port.outbound.EventPublisher;
+import zen.kafka.domain.events.OrderEvent;
 
 @Component
 @Slf4j
@@ -21,26 +22,29 @@ public class OrderEventPublisher implements EventPublisher<OrderEvent> {
         this.orderMapper = orderMapper;
     }
 
-    public void publish(OrderEvent orderEvent) {
+    public CompletableFuture<Void> publish(OrderEvent orderEvent) {
         String topic = topicRouter.route(orderEvent);
         String key = orderEvent.orderId();
         Order order = orderMapper.map(orderEvent);
         log.info("Publishing order {}", order);
-        messageProducer
+        return messageProducer
                 .send(topic, key, order)
-                .thenAccept(result -> log.info("Order published successfully"))
-                .exceptionally(ex -> {
-                    log.error("Error publishing order", ex);
-                    messageProducer.send(topicRouter.dlqTopic(), key, order).whenComplete((result, err) -> {
-                        if (err != null) {
-                            log.error(
-                                    "CRITICAL: DLQ write failed for order {}: {}",
-                                    orderEvent.orderId(),
-                                    err.getMessage(),
-                                    err);
-                        }
-                    });
-                    return null;
+                .thenAccept(result -> log.info("Order published successfully to {}", topic))
+                .exceptionallyCompose(primaryEx -> {
+                    log.error("Error publishing order to {}, attempting DLQ", topic, primaryEx);
+                    return messageProducer
+                            .send(topicRouter.dlqTopic(), key, order)
+                            .<Void>handle((result, dlqEx) -> {
+                                RuntimeException failure =
+                                        new RuntimeException("Publish failed for order: " + key, primaryEx);
+                                if (dlqEx != null) {
+                                    log.error("CRITICAL: DLQ write failed for order {}", key, dlqEx);
+                                    failure.addSuppressed(dlqEx);
+                                } else {
+                                    log.warn("Order {} routed to DLQ", key);
+                                }
+                                throw failure;
+                            });
                 });
     }
 }

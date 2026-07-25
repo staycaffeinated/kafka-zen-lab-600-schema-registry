@@ -1,5 +1,7 @@
 package zen.kafka.application.port.outbound;
 
+import java.util.concurrent.CompletableFuture;
+
 public interface EventPublisher<T> {
-    void publish(T event);
+    CompletableFuture<Void> publish(T event);
 }
