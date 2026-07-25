@@ -10,8 +10,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import zen.kafka.adapter.inbound.suppliers.OrderEventSupplier;
-import zen.kafka.adapter.outbound.messaging.OrderEventPublisher;
+import zen.kafka.application.port.inbound.EventSupplier;
+import zen.kafka.application.port.outbound.EventPublisher;
+import zen.kafka.domain.events.OrderEvent;
 
 @ExtendWith(MockitoExtension.class)
 class MessageDeliveryServiceTest {
@@ -19,10 +20,10 @@ class MessageDeliveryServiceTest {
     MessageDeliveryService serviceUnderTest;
 
     @Mock
-    OrderEventSupplier mockSupplier;
+    EventSupplier<OrderEvent> mockSupplier;
 
     @Mock
-    OrderEventPublisher mockPublisher;
+    EventPublisher<OrderEvent> mockPublisher;
 
     @Mock
     ScheduledExecutorService scheduler;

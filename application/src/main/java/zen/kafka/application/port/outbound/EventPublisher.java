@@ -1,4 +1,4 @@
-package zen.kafka.domain.port.outbound;
+package zen.kafka.application.port.outbound;
 
 public interface EventPublisher<T> {
     void publish(T event);

@@ -5,7 +5,7 @@ import java.util.UUID;
 import net.datafaker.Faker;
 import org.springframework.stereotype.Component;
 import zen.kafka.domain.events.OrderEvent;
-import zen.kafka.domain.port.inbound.EventSupplier;
+import zen.kafka.application.port.inbound.EventSupplier;
 
 @Component
 public class OrderEventSupplier implements EventSupplier<OrderEvent> {

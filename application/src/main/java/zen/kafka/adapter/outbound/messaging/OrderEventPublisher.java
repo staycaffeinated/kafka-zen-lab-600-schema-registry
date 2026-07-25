@@ -4,7 +4,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import zen.kafka.adapter.shared.avro.Order;
 import zen.kafka.domain.events.OrderEvent;
-import zen.kafka.domain.port.outbound.EventPublisher;
+import zen.kafka.application.port.outbound.EventPublisher;
 
 @Component
 @Slf4j
