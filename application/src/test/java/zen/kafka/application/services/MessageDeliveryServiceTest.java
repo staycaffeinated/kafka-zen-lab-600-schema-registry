@@ -6,10 +6,11 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ScheduledExecutorService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import zen.kafka.application.port.inbound.EventSupplier;
@@ -27,20 +28,27 @@ class MessageDeliveryServiceTest {
     @Mock
     EventPublisher<OrderEvent> mockPublisher;
 
-    @Mock
-    ScheduledExecutorService scheduler;
-
     @BeforeEach
     void setUp() {
-        when(mockPublisher.publish(any())).thenReturn(CompletableFuture.completedFuture(null));
-        serviceUnderTest = new MessageDeliveryService(mockPublisher, scheduler, mockSupplier);
+        serviceUnderTest = new MessageDeliveryService(mockPublisher, mockSupplier);
     }
 
-    @Test
-    void shouldPublishMessages() {
-        serviceUnderTest.publishMessages();
+    @ParameterizedTest
+    @ValueSource(ints = {1, 2, 3})
+    void shouldPublishGivenNumberOfMessages(int messageCount) {
+        when(mockPublisher.publish(any())).thenReturn(CompletableFuture.completedFuture(null));
+        serviceUnderTest.publishMessages(messageCount);
 
-        verify(mockSupplier, times(1)).nextEvent();
-        verify(mockPublisher, times(1)).publish(any());
+        verify(mockSupplier, times(messageCount)).nextEvent();
+        verify(mockPublisher, times(messageCount)).publish(any());
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {-20, -1, 0})
+    void shouldNotPublishMessagesWhenCountIsInvalid(int messageCount) {
+        serviceUnderTest.publishMessages(messageCount);
+
+        verify(mockSupplier, times(0)).nextEvent();
+        verify(mockPublisher, times(0)).publish(any());
     }
 }

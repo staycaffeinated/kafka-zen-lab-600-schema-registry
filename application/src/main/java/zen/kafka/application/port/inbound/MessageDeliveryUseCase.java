@@ -1,5 +1,5 @@
 package zen.kafka.application.port.inbound;
 
 public interface MessageDeliveryUseCase {
-    void publishMessages();
+    void publishMessages(int numberOfEvents);
 }
