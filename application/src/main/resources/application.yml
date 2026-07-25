@@ -96,10 +96,9 @@ spring:
   kafka:
     bootstrap-servers: "localhost:9092"
     consumer:
-      auto-commit-interval: "1s"
       bootstrap-servers: "${spring.kafka.bootstrap-servers}"
       client-id: "default-client-id"
-      enable-auto-commit: true
+      enable-auto-commit: false
       group-id: "${spring.application.name}"
       key-deserializer: "org.apache.kafka.common.serialization.StringDeserializer"
       value-deserializer: "io.confluent.kafka.serializers.KafkaAvroDeserializer"
