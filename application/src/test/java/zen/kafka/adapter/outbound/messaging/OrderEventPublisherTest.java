@@ -46,7 +46,7 @@ class OrderEventPublisherTest {
     }
 
     @Test
-    void shouldRouteToDlqOnPrimaryFailure() throws Exception {
+    void shouldRouteToDlqOnPrimaryFailure() {
         when(mockSendOrderProtocol.send(eq(Schema.Topics.ORDERS_RECEIVED), any(), any(Order.class)))
                 .thenReturn(CompletableFuture.failedFuture(new RuntimeException("Kafka unavailable")));
         when(mockTopicRouter.dlqTopic()).thenReturn(Schema.Topics.ORDERS_DLQ);
@@ -64,7 +64,7 @@ class OrderEventPublisherTest {
     }
 
     @Test
-    void shouldPropagateExceptionWhenBothPrimaryAndDlqFail() throws Exception {
+    void shouldPropagateExceptionWhenBothPrimaryAndDlqFail() {
         when(mockSendOrderProtocol.send(eq(Schema.Topics.ORDERS_RECEIVED), any(), any(Order.class)))
                 .thenReturn(CompletableFuture.failedFuture(new RuntimeException("Kafka unavailable")));
         when(mockTopicRouter.dlqTopic()).thenReturn(Schema.Topics.ORDERS_DLQ);
@@ -84,9 +84,9 @@ class OrderEventPublisherTest {
                 });
     }
 
-    /* ---
+    /* ------------------------------------------------------------------
      * HELPERS
-     */
+     * ------------------------------------------------------------------ */
     OrderEvent aPendingOrderEvent() {
         return OrderEvent.builder()
                 .orderId("order-123")
