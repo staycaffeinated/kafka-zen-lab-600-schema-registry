@@ -30,7 +30,6 @@ public class OrderMapper implements Mapper<OrderEvent, Order> {
             case PAID -> OrderStatus.PAID;
             case SHIPPED -> OrderStatus.SHIPPED;
             case CANCELLED -> OrderStatus.CANCELLED;
-            default -> throw new IllegalArgumentException("Unknown order status: " + orderStatus);
         };
     }
 }

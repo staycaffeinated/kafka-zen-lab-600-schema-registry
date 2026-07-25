@@ -25,7 +25,7 @@ public class OrderController {
     @ApiResponses(value = {@ApiResponse(responseCode = "200", description = "Publish some events")})
     @PostMapping(value = "")
     public ResponseEntity<@NonNull Void> sendSingleEvent(@RequestBody SendOrdersRequest request) {
-        messageDeliveryUseCase.publishMessages(request.getNumberOfEvents());
+        messageDeliveryUseCase.publishMessages(request.numberOfEvents());
         return ResponseEntity.ok().build();
     }
 }

@@ -3,6 +3,8 @@ package zen.kafka.adapter.inbound.suppliers;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 class OrderEventSupplierTest {
 
@@ -19,5 +21,21 @@ class OrderEventSupplierTest {
         assertThat(orderEvent.quantity()).isBetween(1, 100);
         assertThat(orderEvent.price()).isPositive();
         assertThat(orderEvent.currency()).isEqualTo("USD");
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {0, 1, 10, 100})
+    void shouldGenerateValidOrderEventWithQuantity(int quantity) {
+        orderEventSupplier = new OrderEventSupplier();
+        var listOfEvents = orderEventSupplier.nextEvents(quantity);
+        assertThat(listOfEvents).isNotNull().hasSize(quantity);
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {-1, -10, -100})
+    void shouldReturnEmptyListWhenQuantityIsNegative(int quantity) {
+        orderEventSupplier = new OrderEventSupplier();
+        var listOfEvents = orderEventSupplier.nextEvents(quantity);
+        assertThat(listOfEvents).isEmpty();
     }
 }
