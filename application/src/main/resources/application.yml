@@ -102,12 +102,16 @@ spring:
       enable-auto-commit: true
       group-id: "${spring.application.name}"
       key-deserializer: "org.apache.kafka.common.serialization.StringDeserializer"
-      value-deserializer: "org.apache.kafka.common.serialization.StringDeserializer"
+      value-deserializer: "io.confluent.kafka.serializers.KafkaAvroDeserializer"
+      properties:
+        schema.registry.url: "${SCHEMA_REGISTRY_URL:http://localhost:8081}"
+        specific.avro.reader: true
     producer:
       bootstrap-servers: "${spring.kafka.bootstrap-servers}"
       key-serializer: "org.apache.kafka.common.serialization.StringSerializer"
-      value-serializer: "org.apache.kafka.common.serialization.StringSerializer"
+      value-serializer: "io.confluent.kafka.serializers.KafkaAvroSerializer"
       properties:
+        schema.registry.url: "${SCHEMA_REGISTRY_URL:http://localhost:8081}"
         acks: "all"
         retries: 10
         retry.backoff.ms: "1000"
