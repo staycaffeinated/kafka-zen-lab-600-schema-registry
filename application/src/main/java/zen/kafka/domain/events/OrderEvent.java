@@ -11,4 +11,26 @@ public record OrderEvent(
         int quantity,
         BigDecimal price,
         String currency,
-        OrderStatus orderStatus) {}
+        OrderStatus orderStatus) {
+
+    /*
+     * To avoid name collisions with the Avro-generated OrderStatus class,
+     * this "inner class" approach is used.
+     */
+    public enum OrderStatus {
+        PENDING("PENDING"),
+        CANCELLED("CANCELLED"),
+        SHIPPED("SHIPPED"),
+        PAID("PAID");
+
+        private final String textValue;
+
+        OrderStatus(String textValue) {
+            this.textValue = textValue;
+        }
+
+        public String textValue() {
+            return textValue;
+        }
+    }
+}
