@@ -36,6 +36,4 @@ public class OrderEventSupplier implements EventSupplier<OrderEvent> {
         }
         return events;
     }
-
-
 }

@@ -28,5 +28,4 @@ public class MessageDeliveryService implements MessageDeliveryUseCase {
             });
         }
     }
-
 }
