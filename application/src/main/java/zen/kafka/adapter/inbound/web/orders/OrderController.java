@@ -23,8 +23,8 @@ public class OrderController {
 
     @Operation(summary = "Publish 1..N OrderEvent messages")
     @ApiResponses(value = {@ApiResponse(responseCode = "200", description = "Publish some events")})
-    @PostMapping(value = "")
-    public ResponseEntity<@NonNull Void> sendSingleEvent(@RequestBody SendOrdersRequest request) {
+    @PostMapping(value = "/publish")
+    public ResponseEntity<@NonNull Void> sendSingleEvent(@RequestBody PublishOrdersRequest request) {
         messageDeliveryUseCase.publishMessages(request.numberOfEvents());
         return ResponseEntity.ok().build();
     }

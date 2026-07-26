@@ -8,14 +8,14 @@ class SendOrdersRequestTest {
 
     @Test
     void shouldCreateSendOrdersRequest() {
-        SendOrdersRequest request =
-                SendOrdersRequest.builder().numberOfEvents(10).build();
+        PublishOrdersRequest request =
+                PublishOrdersRequest.builder().numberOfEvents(10).build();
         assertThat(request.numberOfEvents()).isEqualTo(10);
     }
 
     @Test
     void whenEventsNotSpecified_shouldHaveZeroEvents() {
-        SendOrdersRequest request = SendOrdersRequest.builder().build();
+        PublishOrdersRequest request = PublishOrdersRequest.builder().build();
         assertThat(request.numberOfEvents()).isZero();
     }
 }
