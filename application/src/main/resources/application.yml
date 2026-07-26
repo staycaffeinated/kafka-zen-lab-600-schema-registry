@@ -43,9 +43,6 @@ management:
 # -------------------------------------------------------------------------
 
 spring:
-  devtools:
-    restart:
-      enabled: false
   application:
     name: kafka-lab-600-schema-registry
 

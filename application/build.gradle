@@ -21,8 +21,6 @@ dependencies {
 
     annotationProcessor libs.spring.boot.config.processor
 
-    developmentOnly libs.spring.devtools
-
     implementation libs.avro
     implementation libs.kafka.avro.serializer
 
@@ -61,7 +59,6 @@ dependencies {
 
     testImplementation(platform(libs.testcontainers.bom))
     testImplementation libs.spring.boot.testcontainers
-    testImplementation libs.spring.devtools
     testImplementation libs.testcontainers.jupiter
             testImplementation libs.testcontainers.kafka
     testFixturesImplementation libs.jakarta.persistence.api
