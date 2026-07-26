@@ -68,8 +68,7 @@ class MessageDeliveryServiceIntegrationTest {
 
         eventPublisher.publish(eventSupplier.nextEvent()).join();
 
-        ConsumerRecords<String, byte[]> records =
-                KafkaTestUtils.getRecords(consumer, Duration.ofSeconds(5));
+        ConsumerRecords<String, byte[]> records = KafkaTestUtils.getRecords(consumer, Duration.ofSeconds(5));
         assertThat(records.count()).isEqualTo(1);
         consumer.close();
     }
