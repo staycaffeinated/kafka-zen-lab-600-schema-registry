@@ -54,11 +54,9 @@ class MessageDeliveryServiceTest {
     @org.junit.jupiter.api.Test
     void shouldHandlePublishFailureGracefully() {
         var failure = new RuntimeException("Kafka unavailable");
-        when(mockPublisher.publish(any()))
-                .thenReturn(CompletableFuture.failedFuture(failure));
+        when(mockPublisher.publish(any())).thenReturn(CompletableFuture.failedFuture(failure));
 
-        org.junit.jupiter.api.Assertions.assertDoesNotThrow(
-                () -> serviceUnderTest.publishMessages(1));
+        org.junit.jupiter.api.Assertions.assertDoesNotThrow(() -> serviceUnderTest.publishMessages(1));
 
         verify(mockPublisher, times(1)).publish(any());
     }
