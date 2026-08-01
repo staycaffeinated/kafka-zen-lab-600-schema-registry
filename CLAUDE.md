@@ -61,13 +61,28 @@ Package structure under `zen.kafka`:
 - Topics and state stores are registered in `Schema.java` (`adapter.outbound.messaging.topology`)
 - `TopicProvisioner` auto-creates all `Schema.ALL_TOPICS` on `ApplicationReadyEvent` (suitable for local dev; production topics should be provisioned via Terraform/Kubernetes)
 - Custom Jackson serdes in `adapter.outbound.messaging.serdes`
+- Avro schemas (`.avsc`) and generated classes live in the `avro-assets` submodule; the Bakdata Avro plugin compiles them there
 - Kafka bootstrap: `localhost:9092` (dev); override via `spring.kafka.bootstrap-servers`
 
-## Adding a New Domain Entity (multi-module pattern)
+## Multi-Module Structure
 
-1. Add a submodule directory
+The project is a Gradle multi-project build. Modules declared in `settings.gradle`:
+
+| Module | Convention plugin | Purpose |
+|---|---|---|
+| `application` | `buildlogic.application-conventions` | Spring Boot application — REST, Kafka, domain logic |
+| `avro-assets` | `buildlogic.library-conventions` | Avro schema definitions (`.avsc` files) and generated Java classes; exposes `avro` + `kafka-avro-serializer` as `api` dependencies |
+
+`application` depends on `avro-assets` via `implementation(project(":avro-assets"))`. The Avro Bakdata plugin (`bakdata.avro.plugin`) is applied to `avro-assets`, not to `application`.
+
+Avro source files live at `avro-assets/src/main/avro/`. Adding or modifying `.avsc` files should be done in that module.
+
+## Adding a New Gradle Submodule
+
+1. Create the submodule directory
 2. Add `include "<module>"` to `settings.gradle`
-3. Create `<module>/build.gradle` using `buildlogic.library-conventions` or `buildlogic.application-conventions`
+3. Create `<module>/build.gradle` with the appropriate convention plugin (`buildlogic.library-conventions` or `buildlogic.application-conventions`)
+4. Declare the dependency in the consuming module: `implementation(project(":<module>"))`
 
 ## Java Version
 
