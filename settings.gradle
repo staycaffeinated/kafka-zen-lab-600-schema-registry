@@ -13,3 +13,4 @@ plugins {
 rootProject.name = 'kafka-zen-lab-600-schema-registry'
 
 include "application"
+include "avro-assets"

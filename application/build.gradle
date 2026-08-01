@@ -6,7 +6,7 @@ plugins {
     alias(libs.plugins.dependency.management)
     alias(libs.plugins.versions)
     alias(libs.plugins.lombok.plugin)
-    alias(libs.plugins.bakdata.avro.plugin)
+    // alias(libs.plugins.bakdata.avro.plugin)
 }
 
 version='0.0.1'
@@ -16,13 +16,15 @@ version='0.0.1'
 // Dependencies
 // --------------------------------------------------------------------------------
 dependencies {
+    implementation(project(":avro-assets"))
+
     // enable Mockito Java Agents
     mockitoAgent("org.mockito:mockito-core") { transitive = false }
 
     annotationProcessor libs.spring.boot.config.processor
 
-    implementation libs.avro
-    implementation libs.kafka.avro.serializer
+    //implementation libs.avro
+    //implementation libs.kafka.avro.serializer
 
     implementation libs.spring.boot.autoconfigure
     implementation libs.spring.boot.starter.actuator
@@ -60,7 +62,7 @@ dependencies {
     testImplementation(platform(libs.testcontainers.bom))
     testImplementation libs.spring.boot.testcontainers
     testImplementation libs.testcontainers.jupiter
-            testImplementation libs.testcontainers.kafka
+    testImplementation libs.testcontainers.kafka
     testFixturesImplementation libs.jakarta.persistence.api
     testFixturesImplementation libs.datafaker
 }
@@ -116,6 +118,6 @@ tasks.named('check') {
 }
 
 // https://github.com/bakdata/gradle-avro-plugin
-avro {
-    // Don't yet know what's needed here
-}
+//avro {
+//    // Don't yet know what's needed here
+//}

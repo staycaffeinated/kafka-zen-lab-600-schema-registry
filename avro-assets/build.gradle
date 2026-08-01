@@ -1,0 +1,14 @@
+plugins {
+    id 'buildlogic.library-conventions'
+    alias(libs.plugins.bakdata.avro.plugin)
+}
+
+dependencies {
+    api libs.avro
+    api libs.kafka.avro.serializer
+}
+
+// https://github.com/bakdata/gradle-avro-plugin
+avro {
+    // Don't yet know what's needed here
+}
