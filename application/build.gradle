@@ -9,7 +9,7 @@ plugins {
     // alias(libs.plugins.bakdata.avro.plugin)
 }
 
-version='0.0.1'
+version='1.0.0'
 
 
 // --------------------------------------------------------------------------------
@@ -89,7 +89,7 @@ jib {
         }
     }
     to {
-        image = 'kafka-lab-600-schema-registry'
+        image = 'kafka-zen-lab-600-schema-registry'
         tags = [ 'latest', version ]
     }
     container {

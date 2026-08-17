@@ -1,12 +1,15 @@
+name: kafka-zen-lab-600-schema-registry
+
+
 services:
-  kafka_lab_600:
-    container_name: "kafka-lab-600-schema-registry"
-    image: "kafka-lab-600-schema-registry:0.0.1"
+  application:
+    container_name: "kafka-zen-lab-600-schema-registry"
+    image: "kafka-zen-lab-600-schema-registry:1.0.0"
     ports:
-      - "38080:8080"
+      - "10600:8080"
 
   redpanda:
-    image: redpandadata/redpanda:v23.2.17
+    image: redpandadata/redpanda:${REDPANDA_VERSION:-v23.2.17}
     command:
       - redpanda start
       - --smp 1
@@ -23,7 +26,7 @@ services:
       - 29092:29092
 
   console:
-    image: redpandadata/console:v2.3.8
+    image: redpandadata/console:${REDPANDA_CONSOLE_VERSION:-v3.8.0}
     restart: on-failure
     entrypoint: /bin/sh
     command: -c "echo \"$$CONSOLE_CONFIG_FILE\" > /tmp/config.yml; /app/console"
