@@ -303,6 +303,10 @@ sonar {
 
 Coverage data from both `test` and `integrationTest` suites is aggregated and uploaded via the `jacoco-report-aggregation` configuration in the root `build.gradle`.
 
+### Sample Report
+
+![SonarQube report](images/sonar-report-zen-lab-600.png)
+
 ---
 
 ## Environment Variables
